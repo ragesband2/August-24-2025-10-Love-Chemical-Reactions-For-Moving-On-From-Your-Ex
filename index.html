@@ -1,0 +1,197 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Chemical Reactions: Moving On</title>
+    <script src="https://cdn.jsdelivr.net/npm/react@18.0.0/umd/react.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.0.0/umd/react-dom.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"></link>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8fafc;
+        }
+        .reaction-card:hover {
+            transform: translateY(-5px);
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        // Reaction data
+        const reactions = [
+            {
+                id: 1,
+                title: "Combustion of Resentment",
+                description: "Burn away negative feelings like burning paper.",
+                emoji: "🔥",
+                audioText: "Combustion of Resentment: Burn away negative feelings like burning paper."
+            },
+            {
+                id: 2,
+                title: "Neutralization Reaction",
+                description: "Balance your emotions by replacing anger with calmness.",
+                emoji: "⚖️",
+                audioText: "Neutralization Reaction: Balance your emotions by replacing anger with calmness."
+            },
+            {
+                id: 3,
+                title: "Decomposition Process",
+                description: "Break down complex emotions into simpler, manageable parts.",
+                emoji: "🧪",
+                audioText: "Decomposition Process: Break down complex emotions into simpler, manageable parts."
+            },
+            {
+                id: 4,
+                title: "Catalyst Transformation",
+                description: "Use positive actions as catalysts for personal growth.",
+                emoji: "⚗️",
+                audioText: "Catalyst Transformation: Use positive actions as catalysts for personal growth."
+            },
+            {
+                id: 5,
+                title: "Distillation of Memories",
+                description: "Separate valuable lessons from painful memories.",
+                emoji: "💧",
+                audioText: "Distillation of Memories: Separate valuable lessons from painful memories."
+            },
+            {
+                id: 6,
+                title: "Polymerization of Self-Love",
+                description: "Build stronger self-worth molecule by molecule.",
+                emoji: "🧬",
+                audioText: "Polymerization of Self-Love: Build stronger self-worth molecule by molecule."
+            },
+            {
+                id: 7,
+                title: "Oxidation of Negativity",
+                description: "Let fresh perspectives replace old thought patterns.",
+                emoji: "🌿",
+                audioText: "Oxidation of Negativity: Let fresh perspectives replace old thought patterns."
+            },
+            {
+                id: 8,
+                title: "Synthesis of New Beginnings",
+                description: "Create something beautiful from the ashes of the past.",
+                emoji: "✨",
+                audioText: "Synthesis of New Beginnings: Create something beautiful from the ashes of the past."
+            },
+            {
+                id: 9,
+                title: "Filtration of Toxicity",
+                description: "Remove harmful influences and relationships.",
+                emoji: "🧹",
+                audioText: "Filtration of Toxicity: Remove harmful influences and relationships."
+            },
+            {
+                id: 10,
+                title: "Crystallization of Clarity",
+                description: "Form clear insights about yourself and your future.",
+                emoji: "❄️",
+                audioText: "Crystallization of Clarity: Form clear insights about yourself and your future."
+            }
+        ];
+
+        function App() {
+            const [isSpeaking, setIsSpeaking] = useState(false);
+            
+            const speakText = (text) => {
+                if (!("speechSynthesis" in window)) {
+                    alert("Sorry, your browser doesn't support text-to-speech.");
+                    return;
+                }
+                
+                if (isSpeaking) {
+                    window.speechSynthesis.cancel();
+                    setIsSpeaking(false);
+                    return;
+                }
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                utterance.volume = 1;
+                
+                utterance.onstart = () => setIsSpeaking(true);
+                utterance.onend = () => setIsSpeaking(false);
+                
+                window.speechSynthesis.speak(utterance);
+            };
+
+            return (
+                <div className="container mx-auto px-4 py-8 max-w-4xl">
+                    <header className="text-center mb-12">
+                        <h1 className="text-4xl font-bold text-pink-600 mb-2">10 Love Chemical Reactions</h1>
+                        <p className="text-lg text-gray-600">For Moving On From Your Ex</p>
+                    </header>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+                        {reactions.map((reaction) => (
+                            <ReactionCard 
+                                key={reaction.id} 
+                                reaction={reaction} 
+                                onSpeak={() => speakText(reaction.audioText)}
+                                isSpeaking={isSpeaking}
+                            />
+                        ))}
+                    </div>
+                    
+                    <SummarySection onSpeak={() => speakText("Summary: These chemical reactions represent transforming pain into growth. Each step helps you move from red flags in your past relationship to green flags in your future. Remember, healing is a process, not an event. Be patient with yourself as you undergo these transformations.")} />
+                </div>
+            );
+        }
+
+        function ReactionCard({ reaction, onSpeak, isSpeaking }) {
+            return (
+                <div className="reaction-card bg-white rounded-lg shadow-md p-6 cursor-pointer hover:shadow-xl transition-shadow duration-300">
+                    <div className="flex items-center justify-between mb-4">
+                        <h2 className="text-xl font-semibold text-gray-800">{reaction.id}. {reaction.title}</h2>
+                        <span className="text-3xl">{reaction.emoji}</span>
+                    </div>
+                    <p className="text-gray-600 mb-4">{reaction.description}</p>
+                    <button 
+                        onClick={onSpeak}
+                        className={`w-full py-2 rounded-md flex items-center justify-center ${isSpeaking ? 'bg-red-500' : 'bg-blue-500'} text-white hover:opacity-90 transition-opacity`}
+                    >
+                        <i className={`fas ${isSpeaking ? 'fa-stop' : 'fa-play'} mr-2`}></i>
+                        {isSpeaking ? 'Stop Audio' : 'Listen to AI Voice'}
+                    </button>
+                </div>
+            );
+        }
+
+        function SummarySection({ onSpeak }) {
+            return (
+                <div className="bg-green-50 border-l-4 border-green-500 p-6 rounded-r-lg">
+                    <h2 className="text-2xl font-bold text-green-800 mb-4 flex items-center">
+                        <span className="mr-2">📋</span>
+                        Summary: From Red Flags to Green Flags
+                    </h2>
+                    <p className="text-gray-700 mb-4">
+                        These chemical reactions symbolize transforming emotional pain into personal growth. 
+                        Each step represents moving from recognizing unhealthy patterns (red flags) in your past 
+                        relationship to cultivating healthy behaviors and mindsets (green flags) for your future.
+                    </p>
+                    <button 
+                        onClick={onSpeak}
+                        className="bg-green-500 text-white py-2 px-4 rounded-md hover:bg-green-600 transition-colors"
+                    >
+                        <i className="fas fa-volume-up mr-2"></i>
+                        Listen to Summary
+                    </button>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
